@@ -31,17 +31,18 @@ test('shows five projects before the closed project archive', () => {
   assert.equal(countProjects(archivedHtml), projects.length - 5)
   assert.deepEqual(projectNames(visibleHtml), [
     '3ZA Digital',
-    'Yourz Itinerary',
+    'Family Assistant',
     'Yourz Gift',
     'Format Forge',
-    'Location Service',
+    'Yourz Itinerary',
   ])
   assert.deepEqual(projectNames(archivedHtml), [
+    'Location Service',
     'Songket Dashboard',
     'Anniversary Site',
     'Safety Riding',
-    'Family Timeline',
     'Vendor Management System',
     'Kota Siaga',
+    'Growth Tracker',
   ])
 })

@@ -18,17 +18,16 @@ export const projects = [
   },
   {
     number: '02',
-    name: 'Yourz Itinerary',
-    kind: { id: 'Perencana Perjalanan', en: 'Travel Planner' },
+    name: 'Family Assistant',
+    kind: { id: 'Asisten Keluarga', en: 'Family Assistant' },
     year: '2026',
     description: {
-      id: 'Ruang kerja untuk menyusun rencana perjalanan tanpa spreadsheet yang berantakan.',
-      en: 'A workspace to organize travel plans without messy spreadsheets.'
+      id: 'Backend asisten privat dengan Space pribadi dan bersama, aktivitas, serta pengingat lewat WhatsApp.',
+      en: 'A private assistant backend with personal and shared Spaces, activities, and WhatsApp reminders.'
     },
-    productionUrl: 'https://yourz-itinerary.vercel.app/',
-    repositoryUrl: 'https://github.com/zazhedho/yourz-itinerary',
+    repositoryUrl: 'https://github.com/zazhedho/family-assistant',
     palette: 'cobalt',
-    mark: 'YI',
+    mark: 'FA',
   },
   {
     number: '03',
@@ -60,6 +59,20 @@ export const projects = [
   },
   {
     number: '05',
+    name: 'Yourz Itinerary',
+    kind: { id: 'Perencana Perjalanan', en: 'Travel Planner' },
+    year: '2026',
+    description: {
+      id: 'Ruang kerja untuk menyusun rencana perjalanan tanpa spreadsheet yang berantakan.',
+      en: 'A workspace to organize travel plans without messy spreadsheets.'
+    },
+    productionUrl: 'https://yourz-itinerary.vercel.app/',
+    repositoryUrl: 'https://github.com/zazhedho/yourz-itinerary',
+    palette: 'cobalt',
+    mark: 'YI',
+  },
+  {
+    number: '06',
     name: 'Location Service',
     kind: { id: 'Public API & Explorer', en: 'Public API & Explorer' },
     year: '2026',
@@ -73,7 +86,7 @@ export const projects = [
     mark: 'LOC',
   },
   {
-    number: '06',
+    number: '07',
     name: 'Songket Dashboard',
     kind: { id: 'Dashboard Data', en: 'Data Dashboard' },
     year: '2026',
@@ -87,7 +100,7 @@ export const projects = [
     mark: 'SD',
   },
   {
-    number: '07',
+    number: '08',
     name: 'Anniversary Site',
     kind: { id: 'Pengalaman Interaktif', en: 'Interactive Experience' },
     year: '2026',
@@ -101,7 +114,7 @@ export const projects = [
     mark: 'ANV',
   },
   {
-    number: '08',
+    number: '09',
     name: 'Safety Riding',
     kind: { id: 'Platform Operasional', en: 'Operations Platform' },
     year: '2025',
@@ -112,20 +125,6 @@ export const projects = [
     repositoryUrl: 'https://github.com/zazhedho/safety-riding',
     palette: 'lavender',
     mark: 'SR',
-  },
-  {
-    number: '09',
-    name: 'Family Timeline',
-    kind: { id: 'Personal Utility', en: 'Personal Utility' },
-    year: '2026',
-    description: {
-      id: 'Timeline keluarga dengan penghitung usia realtime berbasis zona waktu WIB.',
-      en: 'A family timeline with live age counters powered by the WIB timezone.'
-    },
-    productionUrl: 'https://family.imyourz.com/',
-    repositoryUrl: 'https://github.com/zazhedho/family-timeline',
-    palette: 'citron',
-    mark: 'FT',
   },
   {
     number: '10',
@@ -153,5 +152,18 @@ export const projects = [
     repositoryUrl: 'https://github.com/zazhedho/kota-siaga',
     palette: 'lavender',
     mark: 'KS',
+  },
+  {
+    number: '12',
+    name: 'Growth Tracker',
+    kind: { id: 'Pelacak Tumbuh Kembang', en: 'Child Growth Tracker' },
+    year: '2026',
+    description: {
+      id: 'Catatan tumbuh kembang anak yang dikelola bersama oleh kedua orang tua.',
+      en: "A child's growth and development log that both parents maintain together."
+    },
+    repositoryUrl: 'https://github.com/zazhedho/growth-tracker',
+    palette: 'vermillion',
+    mark: 'GT',
   },
 ]
