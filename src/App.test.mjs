@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
-import { projects } from './projects.js'
+import { projects, VISIBLE_COUNT } from './projects.js'
 
 let App
 let vite
@@ -27,8 +27,8 @@ test('shows five projects before the closed project archive', () => {
   const countProjects = (markup) => (markup.match(/<article\b/g) || []).length
   const projectNames = (markup) => [...markup.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, name]) => name)
 
-  assert.equal(countProjects(visibleHtml), 5)
-  assert.equal(countProjects(archivedHtml), projects.length - 5)
+  assert.equal(countProjects(visibleHtml), VISIBLE_COUNT)
+  assert.equal(countProjects(archivedHtml), projects.length - VISIBLE_COUNT)
   assert.deepEqual(projectNames(visibleHtml), [
     '3ZA Digital',
     'Family Assistant',

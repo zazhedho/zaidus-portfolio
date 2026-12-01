@@ -1,8 +1,10 @@
 // Edit file ini untuk menambah, menghapus, atau mengubah project.
 // Gunakan production URL bila tersedia; fallback ke repository GitHub.
+// Jumlah project yang langsung tampil; sisanya masuk arsip.
+export const VISIBLE_COUNT = 5
+
 export const projects = [
   {
-    number: '01',
     name: '3ZA Digital',
     kind: { id: 'Platform Social Commerce', en: 'Social Commerce Platform' },
     year: '2026',
@@ -17,7 +19,6 @@ export const projects = [
     featured: true,
   },
   {
-    number: '02',
     name: 'Family Assistant',
     kind: { id: 'Asisten Keluarga', en: 'Family Assistant' },
     year: '2026',
@@ -30,7 +31,6 @@ export const projects = [
     mark: 'FA',
   },
   {
-    number: '03',
     name: 'Yourz Gift',
     kind: { id: 'Digital Commerce', en: 'Digital Commerce' },
     year: '2026',
@@ -44,7 +44,6 @@ export const projects = [
     mark: 'YG',
   },
   {
-    number: '04',
     name: 'Format Forge',
     kind: { id: 'Developer Tools', en: 'Developer Tools' },
     year: '2026',
@@ -58,7 +57,6 @@ export const projects = [
     mark: 'FF',
   },
   {
-    number: '05',
     name: 'Yourz Itinerary',
     kind: { id: 'Perencana Perjalanan', en: 'Travel Planner' },
     year: '2026',
@@ -72,7 +70,6 @@ export const projects = [
     mark: 'YI',
   },
   {
-    number: '06',
     name: 'Location Service',
     kind: { id: 'Public API & Explorer', en: 'Public API & Explorer' },
     year: '2026',
@@ -86,7 +83,6 @@ export const projects = [
     mark: 'LOC',
   },
   {
-    number: '07',
     name: 'Songket Dashboard',
     kind: { id: 'Dashboard Data', en: 'Data Dashboard' },
     year: '2026',
@@ -100,7 +96,6 @@ export const projects = [
     mark: 'SD',
   },
   {
-    number: '08',
     name: 'Anniversary Site',
     kind: { id: 'Pengalaman Interaktif', en: 'Interactive Experience' },
     year: '2026',
@@ -114,7 +109,6 @@ export const projects = [
     mark: 'ANV',
   },
   {
-    number: '09',
     name: 'Safety Riding',
     kind: { id: 'Platform Operasional', en: 'Operations Platform' },
     year: '2025',
@@ -127,7 +121,6 @@ export const projects = [
     mark: 'SR',
   },
   {
-    number: '10',
     name: 'Vendor Management System',
     kind: { id: 'Sistem Operasional', en: 'Operations System' },
     year: '2026',
@@ -141,7 +134,6 @@ export const projects = [
     mark: 'VMS',
   },
   {
-    number: '11',
     name: 'Kota Siaga',
     kind: { id: 'Civic Data Backend', en: 'Civic Data Backend' },
     year: '2026',
@@ -154,7 +146,6 @@ export const projects = [
     mark: 'KS',
   },
   {
-    number: '12',
     name: 'Growth Tracker',
     kind: { id: 'Pelacak Tumbuh Kembang', en: 'Child Growth Tracker' },
     year: '2026',

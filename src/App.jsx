@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { projects } from './projects.js'
+import { projects, VISIBLE_COUNT } from './projects.js'
+import { t, capabilities, educationHistory, workExperience } from './content.js'
 
 function Arrow({ diagonal = false }) {
   return (
@@ -9,165 +10,11 @@ function Arrow({ diagonal = false }) {
   )
 }
 
-const t = {
-  id: {
-    topbarNote: 'Backend Engineer / Spesialis Golang\nJakarta, Indonesia',
-    navAbout: 'Tentang',
-    navProjects: 'Project',
-    navExperience: 'Pengalaman',
-    navContact: 'Kontak',
-    menuOpen: 'Menu',
-    menuClose: 'Tutup',
-    heroKicker: 'Karya terpilih',
-    heroDesc: 'Produk digital, tools, dan sistem yang dirancang dengan logika yang jernih—lalu benar-benar dirilis.',
-    circleLinkAria: 'Lihat project',
-    approachTitle: '01 / Tentang',
-    approachDescPre: 'Backend Engineer yang berfokus pada ',
-    approachDescEm: 'sistem scalable, efisien, dan aman.',
-    approachDescPost: ' Saya merancang layanan production-ready dengan Go—mencakup concurrency, microservices, database, caching, messaging, dan load balancing.',
-    approachStack: 'GO · POSTGRESQL · SQL SERVER · REDIS · RABBITMQ · DOCKER',
-    projectsTitleLabel: '02 / Project terpilih',
-    projectsTitle: 'Sistem nyata yang\ntelah dirilis.',
-    projectCountLabel: 'PROYEK',
-    projectArchiveLabel: 'ARSIP PROJECT',
-    showMoreProjects: 'Lihat project lainnya',
-    showLessProjects: 'Sembunyikan',
-    experienceLabel: '03 / Pengalaman',
-    experienceTitle: 'Pengalaman\nprofesional.',
-    experienceYears: '2022 — SEKARANG',
-    workLabel: 'PEKERJAAN',
-    heroStampLine1: 'AVAILABLE FOR WORK',
-    heroStampLine2: 'BACKEND ENGINEER',
-    heroStampLine3: '· GOLANG ·',
-    capabilitiesLabel: 'Kapabilitas utama',
-    educationLabel: 'Pendidikan',
-    educationValue: 'Sarjana Fisika',
-    educationPlace: 'Universitas Mataram · 2015—2019',
-    languagesLabel: 'Bahasa',
-    languagesValue: 'Bahasa Indonesia — Penutur Asli\nBahasa Inggris — Menengah',
-    contactLabel: '04 / Selanjutnya',
-    contactTitle: 'Punya ide yang\nlayak dirilis?',
-    contactAction: 'Mulai percakapan',
-    liveProject: 'Live Site',
-    sourceCode: 'Source Code',
-    footerBackToTop: 'Kembali ke atas ↑',
-    visualCaptionLine1: 'DIRANCANG & DIBUAT',
-    visualCaptionLine2: 'DI INDONESIA',
-  },
-  en: {
-    topbarNote: 'Backend Engineer / Golang Specialist\nJakarta, Indonesia',
-    navAbout: 'About',
-    navProjects: 'Projects',
-    navExperience: 'Experience',
-    navContact: 'Contact',
-    menuOpen: 'Menu',
-    menuClose: 'Close',
-    heroKicker: 'Selected work',
-    heroDesc: 'Digital products, tools, and systems designed with clear logic—and actually shipped.',
-    circleLinkAria: 'View projects',
-    approachTitle: '01 / About',
-    approachDescPre: 'Backend Engineer focused on ',
-    approachDescEm: 'scalable, efficient, and secure systems.',
-    approachDescPost: ' I design production-ready services with Go—covering concurrency, microservices, databases, caching, messaging, and load balancing.',
-    approachStack: 'GO · POSTGRESQL · SQL SERVER · REDIS · RABBITMQ · DOCKER',
-    projectsTitleLabel: '02 / Selected projects',
-    projectsTitle: 'Built, shipped,\nand in the wild.',
-    projectCountLabel: 'PROJECTS',
-    projectArchiveLabel: 'PROJECT ARCHIVE',
-    showMoreProjects: 'View more projects',
-    showLessProjects: 'Show less',
-    experienceLabel: '03 / Experience',
-    experienceTitle: 'Professional\nexperience.',
-    experienceYears: '2022 — PRESENT',
-    workLabel: 'WORK',
-    heroStampLine1: 'AVAILABLE FOR WORK',
-    heroStampLine2: 'BACKEND ENGINEER',
-    heroStampLine3: '· GOLANG ·',
-    capabilitiesLabel: 'Core capabilities',
-    educationLabel: 'Education',
-    educationValue: 'Bachelor of Physics',
-    educationPlace: 'Mataram University · 2015—2019',
-    languagesLabel: 'Languages',
-    languagesValue: 'Indonesian — Native\nEnglish — Intermediate',
-    contactLabel: '04 / What\'s next',
-    contactTitle: 'Got an idea\nworth shipping?',
-    contactAction: 'Start a conversation',
-    liveProject: 'Live Site',
-    sourceCode: 'Source Code',
-    footerBackToTop: 'Back to top ↑',
-    visualCaptionLine1: 'DESIGNED & BUILT',
-    visualCaptionLine2: 'IN INDONESIA',
-  }
-}
-
-const capabilities = {
-  id: [
-    'Golang & concurrency',
-    'Microservices & REST API',
-    'Optimasi SQL & database',
-    'Redis & caching sisi server',
-    'RabbitMQ & pemrosesan asinkron',
-    'Docker & load balancing',
-  ],
-  en: [
-    'Golang & concurrency',
-    'Microservices & REST APIs',
-    'SQL optimization',
-    'Redis & server-side caching',
-    'RabbitMQ & async processing',
-    'Docker & load balancing',
-  ]
-}
-
-const educationHistory = [
-  {
-    title: { id: 'Backend Golang Developer', en: 'Backend Golang Developer' },
-    institution: { id: 'Fazztrack Bootcamp · Juni 2022 — Okt 2022', en: 'Fazztrack Bootcamp · June 2022 — Oct 2022' },
-  },
-  {
-    title: { id: 'Sarjana Fisika', en: 'Bachelor of Physics' },
-    institution: { id: 'Universitas Mataram · 2015 — 2019', en: 'Mataram University · 2015 — 2019' },
-  },
-]
-
-const workExperience = [
-  {
-    role: { id: 'Backend Developer', en: 'Backend Developer' },
-    company: 'PT Bank Rakyat Indonesia (Persero) Tbk',
-    period: { id: '11.2025 — SEKARANG', en: '11.2025 — PRESENT' },
-    location: { id: 'Jakarta, Indonesia · On-site', en: 'Jakarta, Indonesia · On-site' },
-  },
-  {
-    role: { id: 'Software Engineer — Backend Golang', en: 'Software Engineer — Backend Golang' },
-    company: 'PT Sprint Asia Technology · Full-time',
-    period: { id: '12.2022—11.2025', en: '12.2022—11.2025' },
-    location: { id: 'Jakarta Selatan, Indonesia · Hybrid', en: 'South Jakarta, Indonesia · Hybrid' },
-    points: {
-      id: [
-        'Mengembangkan dan mengimplementasikan aplikasi Go.',
-        'Melakukan troubleshooting dan debugging pada aplikasi.',
-        'Berperan dalam keputusan arsitektur dan desain microservices terdistribusi.',
-        'Berkolaborasi dengan tim product, business, infrastructure, dan operations.',
-        'Memelihara dan menyesuaikan aplikasi yang sudah berjalan.',
-        'Menerjemahkan kebutuhan software menjadi sistem yang stabil dan berperforma tinggi.',
-      ],
-      en: [
-        'Developed and implemented Go applications.',
-        'Troubleshot and debugged application code.',
-        'Contributed to architecture and design decisions for distributed microservices.',
-        'Collaborated with product, business, infrastructure, and operations teams.',
-        'Maintained and adapted existing applications.',
-        'Translated software requirements into stable, high-performance systems.',
-      ],
-    },
-  },
-]
-
-function ProjectVisual({ project, lang = 'id' }) {
+function ProjectVisual({ project, number, lang = 'id' }) {
   const dict = t[lang]
   return (
     <div className={`project-visual ${project.palette}`} aria-hidden="true">
-      <span className="visual-index">PROJECT / {project.number}</span>
+      <span className="visual-index">PROJECT / {number}</span>
       <span className="visual-mark">{project.mark}</span>
       <span className="visual-rule" />
       <span className="visual-caption">{dict.visualCaptionLine1}<br />{dict.visualCaptionLine2}</span>
@@ -176,18 +23,18 @@ function ProjectVisual({ project, lang = 'id' }) {
   )
 }
 
-function ProjectItem({ project, lang }) {
+function ProjectItem({ project, number, lang }) {
   const dict = t[lang]
   const primaryUrl = project.productionUrl || project.repositoryUrl
   return (
     <article className={`project ${project.featured ? 'project-featured' : ''}`}>
       <div className="project-inner">
         <a className="project-visual-link" href={primaryUrl} target="_blank" rel="noreferrer" aria-label={`${project.productionUrl ? dict.liveProject : dict.sourceCode}: ${project.name}`}>
-          <ProjectVisual project={project} lang={lang} />
+          <ProjectVisual project={project} number={number} lang={lang} />
         </a>
         <div className="project-copy">
           <div className="project-meta">
-            <span>{project.number}</span>
+            <span>{number}</span>
             <span>{project.kind[lang]}</span>
             <span>{project.year}</span>
           </div>
@@ -209,8 +56,9 @@ function ProjectItem({ project, lang }) {
   )
 }
 
-const visibleProjects = projects.slice(0, 5)
-const archivedProjects = projects.slice(5)
+const numbered = projects.map((project, i) => ({ project, number: String(i + 1).padStart(2, '0') }))
+const visibleProjects = numbered.slice(0, VISIBLE_COUNT)
+const archivedProjects = numbered.slice(VISIBLE_COUNT)
 
 export default function App() {
   const [time, setTime] = useState('')
@@ -332,7 +180,7 @@ export default function App() {
             <span className="project-count">({String(projects.length).padStart(2, '0')} {dict.projectCountLabel})</span>
           </div>
           <div className="project-grid">
-            {visibleProjects.map((project) => <ProjectItem key={project.name} project={project} lang={lang} />)}
+            {visibleProjects.map((item) => <ProjectItem key={item.project.name} {...item} lang={lang} />)}
           </div>
           {archivedProjects.length > 0 && (
             <details className="project-archive">
@@ -345,7 +193,7 @@ export default function App() {
                 </span>
               </summary>
               <div className="project-grid project-grid-archive">
-                {archivedProjects.map((project) => <ProjectItem key={project.name} project={project} lang={lang} />)}
+                {archivedProjects.map((item) => <ProjectItem key={item.project.name} {...item} lang={lang} />)}
               </div>
             </details>
           )}
