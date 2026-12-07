@@ -33,6 +33,14 @@ export default function World3D({ lang }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
   useEffect(() => {
+    // A mouse-clicked topbar button (2D/3D, ID/EN) keeps focus and would swallow the next Enter; hand focus back to the world.
+    const toWorld = () => container.current?.focus({ preventScroll: true })
+    const onClick = (event) => { if (event.detail > 0 && event.target.closest?.('.topbar button, header button')) setTimeout(toWorld) }
+    toWorld()
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+  useEffect(() => {
     const update = () => setVisible(!document.hidden)
     document.addEventListener('visibilitychange', update)
     return () => document.removeEventListener('visibilitychange', update)
