@@ -13,12 +13,18 @@ function Arrow({ diagonal = false }) {
 function ProjectVisual({ project, number, lang = 'id' }) {
   const dict = t[lang]
   return (
-    <div className={`project-visual ${project.palette}`} aria-hidden="true">
-      <span className="visual-index">PROJECT / {number}</span>
-      <span className="visual-mark">{project.mark}</span>
-      <span className="visual-rule" />
-      <span className="visual-caption">{dict.visualCaptionLine1}<br />{dict.visualCaptionLine2}</span>
-      <span className="visual-orbit" />
+    <div className={`project-visual ${project.palette}${project.image ? ' has-shot' : ''}`} aria-hidden="true">
+      {project.image ? (
+        <img className="visual-shot" src={project.image} alt="" width="1620" height="1350" loading="lazy" decoding="async" />
+      ) : (
+        <>
+          <span className="visual-index">PROJECT / {number}</span>
+          <span className="visual-mark">{project.mark}</span>
+          <span className="visual-rule" />
+          <span className="visual-caption">{dict.visualCaptionLine1}<br />{dict.visualCaptionLine2}</span>
+          <span className="visual-orbit" />
+        </>
+      )}
     </div>
   )
 }
@@ -132,7 +138,6 @@ export default function App() {
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-kicker"><span>{dict.heroKicker}</span><span>2025—26</span></div>
           <h1 id="hero-title">
             <span className="sr-only">Zaidus Zhuhur — Backend Engineer. </span>
             Ideas made<br />

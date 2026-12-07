@@ -43,6 +43,6 @@ test('shows five projects before the closed project archive', () => {
     'Safety Riding',
     'Vendor Management System',
     'Kota Siaga',
-    'Growth Tracker',
+    'zegrow',
   ])
 })

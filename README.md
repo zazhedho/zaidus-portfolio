@@ -40,7 +40,7 @@ Landing page editorial milik **Zaidus Zhuhur** untuk mengarsipkan produk digital
 | 09 | **Safety Riding** | — | [GitHub ↗](https://github.com/zazhedho/safety-riding) |
 | 10 | **Vendor Management System** | [Live ↗](https://vms-astrantb.online/) | [GitHub ↗](https://github.com/zazhedho/vendor-management-system) |
 | 11 | **Kota Siaga** | — | [GitHub ↗](https://github.com/zazhedho/kota-siaga) |
-| 12 | **Growth Tracker** | — | [GitHub ↗](https://github.com/zazhedho/growth-tracker) |
+| 12 | **zegrow** | [Live ↗](https://zegrow.imyourz.com/) | [GitHub ↗](https://github.com/zazhedho/growth-tracker) |
 
 ## Menjalankan lokal
 

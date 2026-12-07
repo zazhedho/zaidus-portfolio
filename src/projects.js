@@ -1,5 +1,6 @@
 // Edit file ini untuk menambah, menghapus, atau mengubah project.
 // Gunakan production URL bila tersedia; fallback ke repository GitHub.
+// `image` (opsional): screenshot statis di public/shots; tanpanya kartu memakai inisial `mark`.
 // Jumlah project yang langsung tampil; sisanya masuk arsip.
 export const VISIBLE_COUNT = 5
 
@@ -13,6 +14,7 @@ export const projects = [
       en: 'A social commerce platform with wallets, payments, service catalogs, and permission-based operations.'
     },
     productionUrl: 'https://digital.zzaz.tech/',
+    image: '/shots/3za-digital.webp',
     repositoryUrl: 'https://github.com/zazhedho/3za-digital',
     palette: 'vermillion',
     mark: '3ZA',
@@ -20,11 +22,11 @@ export const projects = [
   },
   {
     name: 'Family Assistant',
-    kind: { id: 'Asisten Keluarga', en: 'Family Assistant' },
+    kind: { id: 'MCP Server & Bot WhatsApp', en: 'MCP Server & WhatsApp Bot' },
     year: '2026',
     description: {
-      id: 'Backend asisten privat dengan Space pribadi dan bersama, aktivitas, serta pengingat lewat WhatsApp.',
-      en: 'A private assistant backend with personal and shared Spaces, activities, and WhatsApp reminders.'
+      id: 'MCP server dan backend bot WhatsApp agar asisten AI bisa mencatat aktivitas keluarga di Space pribadi atau bersama, lalu mengirim pengingat lewat chat.',
+      en: 'An MCP server and WhatsApp bot backend that lets an AI assistant log family activities in personal or shared Spaces and send reminders by chat.'
     },
     repositoryUrl: 'https://github.com/zazhedho/family-assistant',
     palette: 'cobalt',
@@ -39,6 +41,7 @@ export const projects = [
       en: 'A gift-picking experience that feels personal, calm, and non-transactional.'
     },
     productionUrl: 'https://gift.imyourz.com/',
+    image: '/shots/yourz-gift.webp',
     repositoryUrl: 'https://github.com/zazhedho/yourz-gift',
     palette: 'citron',
     mark: 'YG',
@@ -52,6 +55,7 @@ export const projects = [
       en: 'A local-first tool for formatting JSON and structured data quickly.'
     },
     productionUrl: 'https://jsonformatter.imyourz.com',
+    image: '/shots/format-forge.webp',
     repositoryUrl: 'https://github.com/zazhedho/format-forge',
     palette: 'cobalt',
     mark: 'FF',
@@ -65,6 +69,7 @@ export const projects = [
       en: 'A workspace to organize travel plans without messy spreadsheets.'
     },
     productionUrl: 'https://yourz-itinerary.vercel.app/',
+    image: '/shots/yourz-itinerary.webp',
     repositoryUrl: 'https://github.com/zazhedho/yourz-itinerary',
     palette: 'cobalt',
     mark: 'YI',
@@ -78,6 +83,7 @@ export const projects = [
       en: 'A neat, fast, and easy-to-explore Indonesian region API straight from your browser.'
     },
     productionUrl: 'https://indonesia.imyourz.com/',
+    image: '/shots/location-service.webp',
     repositoryUrl: 'https://github.com/zazhedho/location-service',
     palette: 'citron',
     mark: 'LOC',
@@ -91,6 +97,7 @@ export const projects = [
       en: 'A dashboard that presents Songket data in a concise, structured, and monitorable format.'
     },
     productionUrl: 'https://songketdashboard.com/',
+    image: '/shots/songket.webp',
     repositoryUrl: 'https://github.com/zazhedho/service-songket',
     palette: 'cobalt',
     mark: 'SD',
@@ -104,6 +111,7 @@ export const projects = [
       en: 'A personal digital experience celebrating an anniversary through storytelling and interaction.'
     },
     productionUrl: 'https://zaiduszh.tech/',
+    image: '/shots/anniversary.webp',
     repositoryUrl: 'https://github.com/zazhedho/anniversary-site',
     palette: 'vermillion',
     mark: 'ANV',
@@ -129,6 +137,7 @@ export const projects = [
       en: 'A centralized system for managing vendors, user access, and company operations.'
     },
     productionUrl: 'https://vms-astrantb.online/',
+    image: '/shots/vms.webp',
     repositoryUrl: 'https://github.com/zazhedho/vendor-management-system',
     palette: 'lavender',
     mark: 'VMS',
@@ -146,15 +155,17 @@ export const projects = [
     mark: 'KS',
   },
   {
-    name: 'Growth Tracker',
+    name: 'zegrow',
     kind: { id: 'Pelacak Tumbuh Kembang', en: 'Child Growth Tracker' },
     year: '2026',
     description: {
       id: 'Catatan tumbuh kembang anak yang dikelola bersama oleh kedua orang tua.',
       en: "A child's growth and development log that both parents maintain together."
     },
+    productionUrl: 'https://zegrow.imyourz.com/',
+    image: '/shots/zegrow.webp',
     repositoryUrl: 'https://github.com/zazhedho/growth-tracker',
     palette: 'vermillion',
-    mark: 'GT',
+    mark: 'ZG',
   },
 ]

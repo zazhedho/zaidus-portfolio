@@ -133,7 +133,6 @@ a { color: inherit; text-decoration: none; }
 
 /* Hero Section */
 .hero { min-height: calc(100svh - 92px); display: flex; flex-direction: column; justify-content: space-between; padding: 28px 0 34px; }
-.hero-kicker { display: flex; justify-content: space-between; width: 235px; font: 500 10px/1 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); }
 .hero h1 { 
   margin: auto 0; 
   font-size: clamp(72px, 12.1vw, 194px); 
@@ -309,7 +308,11 @@ a { color: inherit; text-decoration: none; }
   isolation: isolate; 
   border-radius: 12px;
 }
-.project:not(.project-featured) .project-visual { aspect-ratio: 1.12; }
+.project:not(.project-featured) .project-visual { aspect-ratio: 1.2; }
+/* Rasio sama dengan screenshot (1620x1350) supaya tidak terpotong; selector panjang agar menang atas aturan rasio lain, termasuk mobile. */
+.project .project-inner .project-visual.has-shot { aspect-ratio: 1.2; }
+.visual-shot { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.project:hover .visual-shot { transform: scale(1.04); }
 .project:hover .project-visual .visual-mark { transform: translate(-50%, -50%) scale(1.08); }
 .project:hover .visual-orbit { transform: translate(-50%, -50%) rotate(45deg) scale(1.1); border-color: rgba(255,255,255,0.8); }
 
