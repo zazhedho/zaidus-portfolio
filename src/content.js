@@ -1,5 +1,8 @@
 export const t = {
   id: {
+    mode3d: 'Beralih mode 2D atau 3D',
+    worldLoading: 'Memuat dunia 3D…',
+    worldFailed: 'Dunia 3D gagal dimuat. Kembali ke 2D.',
     topbarNote: 'Backend Engineer / Spesialis Golang\nJakarta, Indonesia',
     navAbout: 'Tentang',
     navProjects: 'Project',
@@ -43,6 +46,9 @@ export const t = {
     visualCaptionLine2: 'DI INDONESIA',
   },
   en: {
+    mode3d: 'Switch between 2D and 3D',
+    worldLoading: 'Loading 3D world…',
+    worldFailed: 'Could not load the 3D world. Returned to 2D.',
     topbarNote: 'Backend Engineer / Golang Specialist\nJakarta, Indonesia',
     navAbout: 'About',
     navProjects: 'Projects',

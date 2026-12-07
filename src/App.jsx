@@ -1,6 +1,10 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { projects, VISIBLE_COUNT } from './projects.js'
 import { t, capabilities, educationHistory, workExperience } from './content.js'
+import { canUse3D, readStoredMode, writeStoredMode } from './worldMode.js'
+import WorldBoundary from './WorldBoundary.jsx'
+
+const World3D = lazy(() => import('./world/World3D.jsx'))
 
 function Arrow({ diagonal = false }) {
   return (
@@ -70,7 +74,28 @@ export default function App() {
   const [time, setTime] = useState('')
   const [lang, setLang] = useState('en') // 'en' or 'id'
   const [menuOpen, setMenuOpen] = useState(false)
+  const [mode, setMode] = useState('2d')
+  const [canToggle, setCanToggle] = useState(false)
+  const [worldFailed, setWorldFailed] = useState(false)
   const dict = t[lang]
+
+  useEffect(() => {
+    if (!canUse3D(window)) return
+    setCanToggle(true)
+    let storage
+    try { storage = window.localStorage } catch { return }
+    if (readStoredMode(storage) !== '3d') return
+    const schedule = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 1))
+    const cancel = window.cancelIdleCallback || window.clearTimeout
+    const id = schedule(() => setMode('3d'))
+    return () => cancel(id)
+  }, [])
+
+  const changeMode = (next) => {
+    setMode(next)
+    setWorldFailed(false)
+    try { writeStoredMode(window.localStorage, next) } catch { /* Storage can be unavailable. */ }
+  }
 
   useEffect(() => {
     const updateTime = () => setTime(new Intl.DateTimeFormat('id-ID', {
@@ -119,6 +144,9 @@ export default function App() {
             <a href="#experience" onClick={closeMenu}><span>03</span> {dict.navExperience}</a>
             <a href="#contact" onClick={closeMenu}><span>04</span> {dict.navContact}</a>
           </nav>
+          {canToggle && <button className="language-toggle mode-toggle" type="button" aria-label={dict.mode3d} aria-pressed={mode === '3d'} onClick={() => changeMode(mode === '2d' ? '3d' : '2d')}>
+            <span className={mode === '2d' ? 'lang-active' : ''}>2D</span><span className="lang-sep">/</span><span className={mode === '3d' ? 'lang-active' : ''}>3D</span>
+          </button>}
           <button className="language-toggle" type="button" onClick={toggleLang} aria-label={`Switch language to ${lang === 'id' ? 'English' : 'Bahasa Indonesia'}`}>
             <span className={lang === 'id' ? 'lang-active' : ''}>ID</span>
             <span className="lang-sep">/</span>
@@ -136,7 +164,9 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top">
+      {worldFailed && <p role="alert">{dict.worldFailed}</p>}
+      {mode === '3d' && <WorldBoundary onFail={() => { changeMode('2d'); setWorldFailed(true) }}><Suspense fallback={<p>{dict.worldLoading}</p>}><World3D lang={lang} /></Suspense></WorldBoundary>}
+      <main id="top" hidden={mode === '3d'} inert={mode === '3d'}>
         <section className="hero" aria-labelledby="hero-title">
           <h1 id="hero-title">
             <span className="sr-only">Zaidus Zhuhur — Backend Engineer. </span>
@@ -266,7 +296,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer>
+      <footer hidden={mode === '3d'} inert={mode === '3d'}>
         <span>© {new Date().getFullYear()} ZAIDUS ZHUHUR</span>
         <span>WIB {time || '--:--'}</span>
         <a href="#top">{dict.footerBackToTop}</a>
