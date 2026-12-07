@@ -18,8 +18,9 @@ export default function Panel({ zone, lang, dict, projects, workExperience, onCl
   const project = zone.kind === 'project' ? projects[zone.index] : null
   const job = zone.kind === 'experience' ? workExperience[zone.index] : null
   const title = project?.name || job?.company || (zone.kind === 'about' ? dict.zoneAbout : dict.zoneContact)
-  return <div className="world-panel-backdrop"><section ref={panel} onKeyDown={trapFocus} className="world-panel" role="dialog" aria-modal="true" aria-labelledby="world-panel-title" aria-describedby="world-panel-description">
+  return <div className="world-panel-backdrop"><section ref={panel} onKeyDown={trapFocus} className={`world-panel${project?.image ? ' has-shot' : ''}`} role="dialog" aria-modal="true" aria-labelledby="world-panel-title" aria-describedby="world-panel-description">
     <button className="world-panel-close" ref={close} onClick={onClose}>{dict.panelClose} ×</button><h2 id="world-panel-title">{title}</h2>
+    {project?.image && <img className="world-panel-shot" src={project.image} alt={`${project.name} screenshot`} width="1620" height="1350" />}
     <p id="world-panel-description">{project ? project.description[lang] : job ? `${job.role[lang]} · ${job.period[lang]}` : zone.kind === 'about' ? `${dict.approachDescPre}${dict.approachDescEm}${dict.approachDescPost}` : dict.contactAction}</p>
     {project && <><p>{project.kind[lang]} · {project.year}</p><div className="world-panel-links">{project.productionUrl && <a href={project.productionUrl} target="_blank" rel="noreferrer">{dict.liveProject} ↗</a>} {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noreferrer">{dict.sourceCode} ↗</a>}</div></>}
     {job && <><p>{job.role[lang]} · {job.period[lang]}</p><p>{job.location[lang]}</p>{job.points && <ul>{job.points[lang].map((point) => <li key={point}>{point}</li>)}</ul>}</>}

@@ -22,3 +22,6 @@
 .world-joystick span { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); pointer-events: none; }
 @media (pointer: coarse) { .world-key-hint { display: none; } .world-hud .world-touch-hint { display: block; } .world-zones { max-height: min(38vh, calc(100dvh - 300px)); } }
 @media (max-width: 760px) { .world { top: 72px; } }
+
+.world-panel.has-shot { width: min(100%, 46rem); }
+.world-panel-shot { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 0 1.25rem; object-fit: contain; object-position: top; border: 1px solid var(--glass-border); border-radius: 10px; background: #0c0c0c; }
