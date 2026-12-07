@@ -4,7 +4,7 @@ import { t, capabilities, educationHistory, workExperience } from './content.js'
 import { canUse3D, readStoredMode, writeStoredMode } from './worldMode.js'
 import WorldBoundary from './WorldBoundary.jsx'
 
-const World3D = lazy(() => import('./world/World3D.jsx'))
+const loadWorld = () => import('./world/World3D.jsx')
 
 function Arrow({ diagonal = false }) {
   return (
@@ -77,6 +77,8 @@ export default function App() {
   const [mode, setMode] = useState('2d')
   const [canToggle, setCanToggle] = useState(false)
   const [worldFailed, setWorldFailed] = useState(false)
+  // React.lazy caches a rejected import, so a failed load gets a fresh lazy component to allow retry.
+  const [World3D, setWorld3D] = useState(() => lazy(loadWorld))
   const dict = t[lang]
 
   useEffect(() => {
@@ -94,6 +96,7 @@ export default function App() {
   const changeMode = (next) => {
     setMode(next)
     setWorldFailed(false)
+    setMenuOpen(false)
     try { writeStoredMode(window.localStorage, next) } catch { /* Storage can be unavailable. */ }
   }
 
@@ -122,6 +125,14 @@ export default function App() {
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
+  // In 3D the 2D sections are hidden, so a nav link first returns to 2D and then scrolls.
+  const goTo = (id) => (event) => {
+    closeMenu()
+    if (mode !== '3d') return
+    event.preventDefault()
+    changeMode('2d')
+    window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0)
+  }
   const toggleLang = () => {
     setLang(lang === 'id' ? 'en' : 'id')
     closeMenu()
@@ -139,10 +150,10 @@ export default function App() {
         <div className="topbar-note" style={{ whiteSpace: 'pre-line' }}>{dict.topbarNote}</div>
         <div className="topbar-right">
           <nav id="primary-navigation" className={menuOpen ? 'nav-open' : ''} aria-label="Navigasi utama">
-            <a href="#about" onClick={closeMenu}><span>01</span> {dict.navAbout}</a>
-            <a href="#projects" onClick={closeMenu}><span>02</span> {dict.navProjects}</a>
-            <a href="#experience" onClick={closeMenu}><span>03</span> {dict.navExperience}</a>
-            <a href="#contact" onClick={closeMenu}><span>04</span> {dict.navContact}</a>
+            <a href="#about" onClick={goTo('about')}><span>01</span> {dict.navAbout}</a>
+            <a href="#projects" onClick={goTo('projects')}><span>02</span> {dict.navProjects}</a>
+            <a href="#experience" onClick={goTo('experience')}><span>03</span> {dict.navExperience}</a>
+            <a href="#contact" onClick={goTo('contact')}><span>04</span> {dict.navContact}</a>
           </nav>
           {canToggle && <button className="language-toggle mode-toggle" type="button" aria-label={dict.mode3d} aria-pressed={mode === '3d'} onClick={() => changeMode(mode === '2d' ? '3d' : '2d')}>
             <span className={mode === '2d' ? 'lang-active' : ''}>2D</span><span className="lang-sep">/</span><span className={mode === '3d' ? 'lang-active' : ''}>3D</span>
@@ -165,7 +176,7 @@ export default function App() {
       </header>
 
       {worldFailed && <p role="alert">{dict.worldFailed}</p>}
-      {mode === '3d' && <WorldBoundary onFail={() => { changeMode('2d'); setWorldFailed(true) }}><Suspense fallback={<p>{dict.worldLoading}</p>}><World3D lang={lang} onExit={() => changeMode('2d')} /></Suspense></WorldBoundary>}
+      {mode === '3d' && <WorldBoundary onFail={() => { setMode('2d'); setWorld3D(() => lazy(loadWorld)); setWorldFailed(true) }}><Suspense fallback={<p>{dict.worldLoading}</p>}><World3D lang={lang} onExit={() => changeMode('2d')} /></Suspense></WorldBoundary>}
       <main id="top" hidden={mode === '3d'} inert={mode === '3d'}>
         <section className="hero" aria-labelledby="hero-title">
           <h1 id="hero-title">

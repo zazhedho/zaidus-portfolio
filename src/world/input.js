@@ -12,7 +12,10 @@ export function useKeyboardInput(enabled) {
     const clear = () => { pressed.clear(); input.current = keysToInput(pressed) }
     const update = (event) => {
       if (!enabled) return
+      // Browser shortcuts (Cmd/Ctrl+A etc.) must not steer, and macOS drops keyup while Cmd is held.
+      if (event.type === 'keydown' && (event.metaKey || event.ctrlKey || event.altKey)) return clear()
       if (event.type === 'keydown') pressed.add(event.code)
+      else if (event.code === 'MetaLeft' || event.code === 'MetaRight') return clear()
       else pressed.delete(event.code)
       input.current = keysToInput(pressed)
     }
