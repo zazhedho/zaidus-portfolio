@@ -39,3 +39,13 @@ test('box collider hugs a board: free 1.5 in front, solid at the face, solid at 
   const open = { ...createBike(3.5, 10), speed: 5 }
   assert.deepEqual(resolveColliders(open, [board]), open)
 })
+
+test('grazing a collider slides and keeps speed; head-on loses most of it', () => {
+  const wall = [{ x: 0, z: 10, hw: 5, hd: 0.2, rot: Math.PI }]
+  const head = resolveColliders({ ...createBike(0, 9.5), heading: 0, speed: 10 }, wall)
+  assert.ok(head.speed < 4)
+  const graze = resolveColliders({ ...createBike(0, 9.5), heading: Math.PI / 2 - 0.1, speed: 10 }, wall)
+  assert.ok(graze.speed > 8)
+  const circle = resolveColliders({ ...createBike(1, 0.2), heading: 0, speed: 10 }, [{ x: 0, z: 1, r: 0.5 }])
+  assert.ok(circle.speed > 5 && Math.hypot(circle.x, circle.z - 1) >= 0.5 + BIKE_RADIUS - 1e-9)
+})

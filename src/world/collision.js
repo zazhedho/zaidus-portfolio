@@ -1,5 +1,11 @@
 import { BIKE_RADIUS } from './config.js'
 
+// Only the part of the speed that drives into the obstacle is lost, so grazing hits just slide along it.
+function soften(bike, nx, nz) {
+  const head = -(Math.sin(bike.heading) * nx + Math.cos(bike.heading) * nz) * Math.sign(bike.speed)
+  return head > 0 ? bike.speed * (1 - 0.7 * head) : bike.speed
+}
+
 export function resolveBounds(bike, half) {
   const limit = Math.max(0, half - BIKE_RADIUS)
   const x = Math.max(-limit, Math.min(limit, bike.x))
@@ -20,7 +26,8 @@ function resolveBox(bike, box) {
   else if (box.hd - Math.abs(lz) < box.hw - Math.abs(lx)) { nx = 0; nz = lz < 0 ? -1 : 1; cz = nz * box.hd } // inside: exit by the shorter way
   else { nx = lx < 0 ? -1 : 1; nz = 0; cx = nx * box.hw }
   const ox = cx + nx * BIKE_RADIUS, oz = cz + nz * BIKE_RADIUS
-  return { ...bike, x: box.x + ox * cos + oz * sin, z: box.z - ox * sin + oz * cos, speed: bike.speed * 0.7 }
+  const ox2 = nx * cos + nz * sin, oz2 = -nx * sin + nz * cos
+  return { ...bike, x: box.x + ox * cos + oz * sin, z: box.z - ox * sin + oz * cos, speed: soften(bike, ox2, oz2) }
 }
 
 export function resolveColliders(bike, colliders) {
@@ -30,7 +37,8 @@ export function resolveColliders(bike, colliders) {
     const dx = result.x - collider.x, dz = result.z - collider.z
     const distance = Math.hypot(dx, dz), minimum = collider.r + BIKE_RADIUS
     if (distance < minimum) {
-      result = { ...result, x: collider.x + (distance ? dx / distance : 1) * minimum, z: collider.z + (distance ? dz / distance : 0) * minimum, speed: result.speed * 0.3 }
+      const nx = distance ? dx / distance : 1, nz = distance ? dz / distance : 0
+      result = { ...result, x: collider.x + nx * minimum, z: collider.z + nz * minimum, speed: soften(result, nx, nz) }
     }
   }
   return result
