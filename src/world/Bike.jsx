@@ -63,7 +63,7 @@ export default function Bike({ bike }) {
   return <>
     <instancedMesh ref={smoke} args={[null, null, 6]} frustumCulled={false}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#9ba6aa" transparent opacity={0.18} depthWrite={false} /></instancedMesh>
     <instancedMesh ref={dust} args={[null, null, 8]} frustumCulled={false}><sphereGeometry args={[1, 6, 4]} /><meshBasicMaterial color="#baa790" transparent opacity={0.23} depthWrite={false} /></instancedMesh>
-    <group ref={group}>
+    <group ref={group} scale={1.3}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} scale={[1.4, 2.1, 1]}><planeGeometry /><meshBasicMaterial map={glow} color="#080b10" transparent opacity={0.65} depthWrite={false} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, 2]} scale={[1.8, 3, 1]}><planeGeometry /><meshBasicMaterial map={glow} color="#ffc078" transparent opacity={0.3} depthWrite={false} blending={2} /></mesh>
       <Wheel wheelRef={rear} z={-0.85} /><Wheel wheelRef={front} z={0.85} />

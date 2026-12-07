@@ -31,9 +31,9 @@ function roundedFrame(width, height, radius, depth) {
 }
 function Landmark({ zone }) {
   return <group position={[zone.x, 0, zone.z]}>
-    <mesh position={[-1.2, 1.4, 4.5]}><capsuleGeometry args={[0.18, 2.4, 4, 8]} /><meshStandardMaterial color="#687178" metalness={0.6} /></mesh>
-    <mesh position={[1.2, 1.4, 4.5]}><capsuleGeometry args={[0.18, 2.4, 4, 8]} /><meshStandardMaterial color="#687178" metalness={0.6} /></mesh>
-    <mesh position={[0, 2.8, 4.5]} rotation={[0, 0, Math.PI / 2]}><capsuleGeometry args={[0.18, 2.4, 4, 8]} /><meshStandardMaterial color="#f04b23" metalness={0.4} /></mesh>
+    <mesh position={[-1.2, 1.4, 8]}><capsuleGeometry args={[0.18, 2.4, 4, 8]} /><meshStandardMaterial color="#687178" metalness={0.6} /></mesh>
+    <mesh position={[1.2, 1.4, 8]}><capsuleGeometry args={[0.18, 2.4, 4, 8]} /><meshStandardMaterial color="#687178" metalness={0.6} /></mesh>
+    <mesh position={[0, 2.8, 8]} rotation={[0, 0, Math.PI / 2]}><capsuleGeometry args={[0.18, 2.4, 4, 8]} /><meshStandardMaterial color="#f04b23" metalness={0.4} /></mesh>
   </group>
 }
 function Board({ zone, title, project, shared }) {

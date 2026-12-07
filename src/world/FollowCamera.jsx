@@ -12,7 +12,7 @@ export default function FollowCamera({ bike }) {
     const fov = 52 + pace * 8
     camera.fov += (fov - camera.fov) * (1 - Math.exp(-3 * dt))
     camera.updateProjectionMatrix()
-    camera.lookAt(x, 1, z)
+    camera.lookAt(x + Math.sin(heading) * 7, 1.6, z + Math.cos(heading) * 7)
   })
   return null
 }
