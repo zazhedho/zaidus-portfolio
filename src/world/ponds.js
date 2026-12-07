@@ -1,3 +1,4 @@
+import { worldRadius } from './layout.js'
 import { buildRoads, distanceToRoads, ROAD_WIDTH } from './roads.js'
 
 const unit = (k, n) => { const v = Math.sin((k + 1) * 53.9 + n * 17.1) * 43758.5453; return v - Math.floor(v) }
@@ -6,7 +7,7 @@ const unit = (k, n) => { const v = Math.sin((k + 1) * 53.9 + n * 17.1) * 43758.5
 export function buildPonds(world, count = 4) {
   const roads = buildRoads(world), ponds = []
   for (let k = 0; ponds.length < count && k < 400; k++) {
-    const r = 3.5 + unit(k, 1) * 3, a = unit(k, 2) * Math.PI * 2, d = 16 + unit(k, 3) * (world.half - r - 22)
+    const r = 3.5 + unit(k, 1) * 3, a = unit(k, 2) * Math.PI * 2, d = 16 + unit(k, 3) * (worldRadius(world) - r - 8 - 16)
     const x = Math.sin(a) * d, z = Math.cos(a) * d
     if (Math.hypot(x - world.spawn.x, z - world.spawn.z) < r + 14) continue
     if (world.zones.some((zone) => Math.hypot(x - zone.x, z - zone.z) < zone.radius + r + 3)) continue

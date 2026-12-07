@@ -7,8 +7,8 @@ import { resolveBounds, resolveColliders, nearestZone } from './collision.js'
 test('bounds clamp and slow only on impact', () => {
   const bike = { ...createBike(20, -20), speed: -5 }
   const result = resolveBounds(bike, 10)
-  assert.equal(result.x, 10 - BIKE_RADIUS)
-  assert.equal(result.z, -10 + BIKE_RADIUS)
+  assert.ok(Math.abs(Math.hypot(result.x, result.z) - (10 - BIKE_RADIUS)) < 1e-9)
+  assert.ok(result.x > 0 && result.z < 0)
   assert.ok(Math.abs(result.speed) <= Math.abs(bike.speed))
   const inside = createBike()
   assert.deepEqual(resolveBounds(inside, 10), inside)
@@ -48,4 +48,12 @@ test('grazing a collider slides and keeps speed; head-on loses most of it', () =
   assert.ok(graze.speed > 8)
   const circle = resolveColliders({ ...createBike(1, 0.2), heading: 0, speed: 10 }, [{ x: 0, z: 1, r: 0.5 }])
   assert.ok(circle.speed > 5 && Math.hypot(circle.x, circle.z - 1) >= 0.5 + BIKE_RADIUS - 1e-9)
+})
+
+test('bike can reach the round edge in any direction before stopping', () => {
+  const R = 50
+  for (const [x, z] of [[40, 0], [0, -40], [30, 30], [-34, 34]]) {
+    const bike = createBike(x, z)
+    assert.equal(resolveBounds(bike, R), bike)
+  }
 })

@@ -5,6 +5,7 @@ import Environment from './Environment.jsx'
 import FollowCamera from './FollowCamera.jsx'
 import Boards from './Boards.jsx'
 import Props from './Props.jsx'
+import { worldRadius } from './layout.js'
 import { buildProps } from './props.js'
 import { buildPonds, buildPuddles } from './ponds.js'
 import Water from './Water.jsx'
@@ -22,7 +23,7 @@ export default function Scene({ bike, input, touch, combinedInput, enabled, worl
   useFrame((_, dt) => {
     combinedInput.current.throttle = enabled ? Math.max(-1, Math.min(1, input.current.throttle + touch.current.throttle)) : 0
     combinedInput.current.steer = enabled ? Math.max(-1, Math.min(1, input.current.steer + touch.current.steer)) : 0
-    bike.current = resolveBounds(resolveColliders(stepBike(bike.current, combinedInput.current, dt), colliders), world.half)
+    bike.current = resolveBounds(resolveColliders(stepBike(bike.current, combinedInput.current, dt), colliders), worldRadius(world))
     const zone = nearestZone(bike.current, world.zones)
     if (zone !== lastZone.current) { lastZone.current = zone; onZone(zone) }
   })

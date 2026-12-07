@@ -5,6 +5,9 @@ export function loopRadius(t) { return RING + 3 * Math.sin(3 * t + 0.7) + 1.8 * 
 export function loopPoint(t) { const r = loopRadius(t); return { x: r * Math.sin(t), z: r * Math.cos(t) } }
 const unit = (k, n) => { const v = Math.sin((k + 1) * 91.7 + n * 37.3) * 43758.5453; return v - Math.floor(v) }
 
+// Playable area is the round island: the bike stops at its edge, props and ponds fill it.
+export const worldRadius = (world) => world.half * 1.4
+
 export function buildWorld({ projects, workExperience }) {
   const zones = [{ id: 'about', kind: 'about', x: 0, z: 0, radius: 5, index: 0, heading: 0 }]
   const items = [

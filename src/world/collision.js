@@ -6,11 +6,11 @@ function soften(bike, nx, nz) {
   return head > 0 ? bike.speed * (1 - 0.7 * head) : bike.speed
 }
 
-export function resolveBounds(bike, half) {
-  const limit = Math.max(0, half - BIKE_RADIUS)
-  const x = Math.max(-limit, Math.min(limit, bike.x))
-  const z = Math.max(-limit, Math.min(limit, bike.z))
-  return x === bike.x && z === bike.z ? bike : { ...bike, x, z, speed: bike.speed * 0.3 }
+export function resolveBounds(bike, radius) {
+  const limit = Math.max(0, radius - BIKE_RADIUS), distance = Math.hypot(bike.x, bike.z)
+  if (distance <= limit) return bike
+  const k = limit / distance
+  return { ...bike, x: bike.x * k, z: bike.z * k, speed: bike.speed * 0.3 }
 }
 
 function resolveBox(bike, box) {

@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unknown-property */
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { CatmullRomCurve3, Object3D, Vector3 } from 'three'
+import { worldRadius } from './layout.js'
 import { buildPonds } from './ponds.js'
 import { buildRoads, distanceToRoads, ROAD_WIDTH } from './roads.js'
 
@@ -30,9 +31,10 @@ export default function Props({ props, world }) {
     if (ponds.some((pond) => Math.hypot(point.x - pond.x, point.z - pond.z) < pond.r * 1.4)) return false
     return distanceToRoads(roads, point.x, point.z) > ROAD_WIDTH / 2 + 1
   }), [trees, world, roads, ponds])
-  const flowers = useMemo(() => Array.from({ length: 360 }, (_, i) => {
+  const flowers = useMemo(() => Array.from({ length: 560 }, (_, i) => {
     const r = (n) => { const v = Math.sin((i + 1) * 78.233 + n * 12.9898) * 43758.5453; return v - Math.floor(v) }
-    return { x: (r(1) * 2 - 1) * (world.half - 3), z: (r(2) * 2 - 1) * (world.half - 3), c: i % 4 }
+    const a = r(1) * Math.PI * 2, d = Math.sqrt(r(2)) * (worldRadius(world) - 3)
+    return { x: Math.sin(a) * d, z: Math.cos(a) * d, c: i % 4 }
   }).filter((f) => !world.zones.some((zone) => Math.hypot(f.x - zone.x, f.z - zone.z) < zone.radius + 1.5) && distanceToRoads(roads, f.x, f.z) > ROAD_WIDTH / 2 + 1 && !ponds.some((pond) => Math.hypot(f.x - pond.x, f.z - pond.z) < pond.r * 1.4) && !props.some((p) => Math.hypot(f.x - p.x, f.z - p.z) < p.r + 0.6)), [world, roads, props, ponds])
   const arm = useMemo(() => new CatmullRomCurve3([new Vector3(0, 2.7, 0), new Vector3(0, 3.15, 0), new Vector3(0.25, 3.35, 0), new Vector3(0.65, 3.35, 0)]), [])
   return <>

@@ -1,3 +1,4 @@
+import { worldRadius } from './layout.js'
 import { buildPonds } from './ponds.js'
 import { buildRoads, distanceToRoads, ROAD_WIDTH } from './roads.js'
 
@@ -7,8 +8,11 @@ export function buildProps(world) {
   const spawn = world.spawn || { x: 0, z: 0 }
   const roads = buildRoads(world)
   const ponds = buildPonds(world)
-  for (let z = -world.half + 4; z <= world.half - 4; z += 13) {
-    for (let x = -world.half + 4; x <= world.half - 4; x += 13) {
+  const limit = worldRadius(world) - 4
+  const reach = Math.floor(limit / 13) * 13
+  for (let z = -reach; z <= reach; z += 13) {
+    for (let x = -reach; x <= reach; x += 13) {
+      if (Math.hypot(x, z) > limit) continue
       const kind = kinds[props.length % kinds.length]
       const r = kind === 'tree' ? 1 : 0.6
       if (Math.hypot(x - spawn.x, z - spawn.z) < r + 3) continue
