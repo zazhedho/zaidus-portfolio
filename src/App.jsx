@@ -165,7 +165,7 @@ export default function App() {
       </header>
 
       {worldFailed && <p role="alert">{dict.worldFailed}</p>}
-      {mode === '3d' && <WorldBoundary onFail={() => { changeMode('2d'); setWorldFailed(true) }}><Suspense fallback={<p>{dict.worldLoading}</p>}><World3D lang={lang} /></Suspense></WorldBoundary>}
+      {mode === '3d' && <WorldBoundary onFail={() => { changeMode('2d'); setWorldFailed(true) }}><Suspense fallback={<p>{dict.worldLoading}</p>}><World3D lang={lang} onExit={() => changeMode('2d')} /></Suspense></WorldBoundary>}
       <main id="top" hidden={mode === '3d'} inert={mode === '3d'}>
         <section className="hero" aria-labelledby="hero-title">
           <h1 id="hero-title">

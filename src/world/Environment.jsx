@@ -100,7 +100,7 @@ export default function Environment({ world }) {
       <mesh position={[0, 0, 0.005]}><ringGeometry args={[zone.kind === 'about' ? 4.3 : 3.5, zone.kind === 'about' ? 4.5 : 3.7, 48]} /><meshBasicMaterial color={padColors[zone.kind]} /></mesh>
     </group>)}
     <Clouds half={world.half} />
-    <Balloons zones={world.zones} />
+    <Balloons zones={world.zones.filter((_, i) => i % 2 === 0)} />
     <Motes half={world.half} />
   </>
 }

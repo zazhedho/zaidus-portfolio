@@ -14,7 +14,7 @@ import { workExperience } from '../content.js'
 import { nearestZone, resolveBounds, resolveColliders } from './collision.js'
 import { useMemo, useRef } from 'react'
 
-export default function Scene({ bike, input, touch, combinedInput, enabled, world, onZone }) {
+export default function Scene({ bike, input, touch, combinedInput, enabled, world, onZone, labels }) {
   const props = useMemo(() => buildProps(world), [world])
   const ponds = useMemo(() => buildPonds(world), [world])
   const puddles = useMemo(() => buildPuddles(world), [world])
@@ -30,6 +30,6 @@ export default function Scene({ bike, input, touch, combinedInput, enabled, worl
   return <>
     <Environment world={world} />
     <Water ponds={ponds} puddles={puddles} />
-    <Props props={props} world={world} /><Boards world={world} projects={projects} workExperience={workExperience} /><Bike bike={bike} /><FollowCamera bike={bike} />
+    <Props props={props} world={world} /><Boards world={world} projects={projects} workExperience={workExperience} labels={labels} /><Bike bike={bike} /><FollowCamera bike={bike} />
   </>
 }
