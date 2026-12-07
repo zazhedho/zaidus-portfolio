@@ -1,7 +1,7 @@
-/* eslint-disable react/no-unknown-property */
 import { useFrame } from '@react-three/fiber'
 import { stepBike } from './bike.js'
 import Bike from './Bike.jsx'
+import Environment from './Environment.jsx'
 import FollowCamera from './FollowCamera.jsx'
 import Boards from './Boards.jsx'
 import Props from './Props.jsx'
@@ -23,11 +23,7 @@ export default function Scene({ bike, input, touch, combinedInput, enabled, worl
     if (zone !== lastZone.current) { lastZone.current = zone; onZone(zone) }
   })
   return <>
-    <color attach="background" args={['#050505']} />
-    <fog attach="fog" args={['#050505', 30, world.half * 1.5]} />
-    <ambientLight intensity={1.1} /><directionalLight position={[5, 15, -5]} intensity={1.8} /><pointLight color="#f04b23" position={[0, 8, 0]} intensity={80} distance={35} />
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[world.half * 2, world.half * 2]} /><meshStandardMaterial color="#171717" /></mesh>
-    <gridHelper args={[world.half * 2, 60, '#242424', '#202020']} position={[0, 0.01, 0]} />
-    <Props props={props} /><Boards world={world} projects={projects} workExperience={workExperience} /><Bike bike={bike} /><FollowCamera bike={bike} />
+    <Environment world={world} />
+    <Props props={props} world={world} /><Boards world={world} projects={projects} workExperience={workExperience} /><Bike bike={bike} /><FollowCamera bike={bike} />
   </>
 }
