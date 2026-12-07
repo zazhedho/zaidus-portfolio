@@ -6,6 +6,8 @@ import FollowCamera from './FollowCamera.jsx'
 import Boards from './Boards.jsx'
 import Props from './Props.jsx'
 import { buildProps } from './props.js'
+import { buildPonds, buildPuddles } from './ponds.js'
+import Water from './Water.jsx'
 import { projects } from '../projects.js'
 import { workExperience } from '../content.js'
 import { nearestZone, resolveBounds, resolveColliders } from './collision.js'
@@ -13,7 +15,9 @@ import { useMemo, useRef } from 'react'
 
 export default function Scene({ bike, input, touch, combinedInput, enabled, world, onZone }) {
   const props = useMemo(() => buildProps(world), [world])
-  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z, heading }) => ({ x, z, hw: 2.5, hd: 0.5, rot: heading })), ...props], [world, props])
+  const ponds = useMemo(() => buildPonds(world), [world])
+  const puddles = useMemo(() => buildPuddles(world), [world])
+  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z, heading }) => ({ x, z, hw: 2.5, hd: 0.5, rot: heading })), ...props, ...ponds.map(({ x, z, r }) => ({ x, z, r: r * 0.95 }))], [world, props, ponds])
   const lastZone = useRef(null)
   useFrame((_, dt) => {
     combinedInput.current.throttle = enabled ? Math.max(-1, Math.min(1, input.current.throttle + touch.current.throttle)) : 0
@@ -24,6 +28,7 @@ export default function Scene({ bike, input, touch, combinedInput, enabled, worl
   })
   return <>
     <Environment world={world} />
+    <Water ponds={ponds} puddles={puddles} />
     <Props props={props} world={world} /><Boards world={world} projects={projects} workExperience={workExperience} /><Bike bike={bike} /><FollowCamera bike={bike} />
   </>
 }

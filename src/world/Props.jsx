@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unknown-property */
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { CatmullRomCurve3, Object3D, Vector3 } from 'three'
+import { buildPonds } from './ponds.js'
 import { buildRoads, distanceToRoads, ROAD_WIDTH } from './roads.js'
 
 function Instances({ items, children, y = 0, x = 0, z = 0, vary = false }) {
@@ -23,14 +24,16 @@ export default function Props({ props, world }) {
   const lamps = useMemo(() => props.filter((item) => item.kind === 'lamp'), [props])
   const cones = useMemo(() => props.filter((item) => item.kind === 'cone'), [props])
   const roads = useMemo(() => buildRoads(world), [world])
+  const ponds = useMemo(() => buildPonds(world), [world])
   const extras = useMemo(() => trees.map((tree, i) => ({ x: tree.x + (i % 2 ? 1.8 : -1.8), z: tree.z + 1.8 })).filter((point) => {
     if (world.zones.some((zone) => Math.hypot(point.x - zone.x, point.z - zone.z) < zone.radius + 1)) return false
+    if (ponds.some((pond) => Math.hypot(point.x - pond.x, point.z - pond.z) < pond.r * 1.4)) return false
     return distanceToRoads(roads, point.x, point.z) > ROAD_WIDTH / 2 + 1
-  }), [trees, world, roads])
+  }), [trees, world, roads, ponds])
   const flowers = useMemo(() => Array.from({ length: 360 }, (_, i) => {
     const r = (n) => { const v = Math.sin((i + 1) * 78.233 + n * 12.9898) * 43758.5453; return v - Math.floor(v) }
     return { x: (r(1) * 2 - 1) * (world.half - 3), z: (r(2) * 2 - 1) * (world.half - 3), c: i % 4 }
-  }).filter((f) => !world.zones.some((zone) => Math.hypot(f.x - zone.x, f.z - zone.z) < zone.radius + 1.5) && distanceToRoads(roads, f.x, f.z) > ROAD_WIDTH / 2 + 1 && !props.some((p) => Math.hypot(f.x - p.x, f.z - p.z) < p.r + 0.6)), [world, roads, props])
+  }).filter((f) => !world.zones.some((zone) => Math.hypot(f.x - zone.x, f.z - zone.z) < zone.radius + 1.5) && distanceToRoads(roads, f.x, f.z) > ROAD_WIDTH / 2 + 1 && !ponds.some((pond) => Math.hypot(f.x - pond.x, f.z - pond.z) < pond.r * 1.4) && !props.some((p) => Math.hypot(f.x - p.x, f.z - p.z) < p.r + 0.6)), [world, roads, props, ponds])
   const arm = useMemo(() => new CatmullRomCurve3([new Vector3(0, 2.7, 0), new Vector3(0, 3.15, 0), new Vector3(0.25, 3.35, 0), new Vector3(0.65, 3.35, 0)]), [])
   return <>
     {['#ff6b8b', '#ffd23f', '#ffffff', '#b79cff'].map((color, c) => <Instances key={color} items={flowers.filter((f) => f.c === c)} y={0.28} vary><sphereGeometry args={[0.11, 8, 6]} /><meshStandardMaterial color={color} roughness={0.6} /></Instances>)}
