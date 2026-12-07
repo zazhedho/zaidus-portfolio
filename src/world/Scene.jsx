@@ -4,13 +4,16 @@ import { stepBike } from './bike.js'
 import Bike from './Bike.jsx'
 import FollowCamera from './FollowCamera.jsx'
 import Boards from './Boards.jsx'
+import Props from './Props.jsx'
+import { buildProps } from './props.js'
 import { projects } from '../projects.js'
 import { workExperience } from '../content.js'
 import { nearestZone, resolveBounds, resolveColliders } from './collision.js'
 import { useMemo, useRef } from 'react'
 
 export default function Scene({ bike, input, touch, combinedInput, enabled, world, onZone }) {
-  const colliders = useMemo(() => world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z }) => ({ x, z, r: 2.5 })), [world])
+  const props = useMemo(() => buildProps(world), [world])
+  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z }) => ({ x, z, r: 2.5 })), ...props], [world, props])
   const lastZone = useRef(null)
   useFrame((_, dt) => {
     combinedInput.current.throttle = enabled ? Math.max(-1, Math.min(1, input.current.throttle + touch.current.throttle)) : 0
@@ -21,9 +24,10 @@ export default function Scene({ bike, input, touch, combinedInput, enabled, worl
   })
   return <>
     <color attach="background" args={['#050505']} />
-    <ambientLight intensity={1.3} /><directionalLight position={[5, 15, -5]} intensity={2} />
+    <fog attach="fog" args={['#050505', 30, world.half * 1.5]} />
+    <ambientLight intensity={1.1} /><directionalLight position={[5, 15, -5]} intensity={1.8} /><pointLight color="#f04b23" position={[0, 8, 0]} intensity={80} distance={35} />
     <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[world.half * 2, world.half * 2]} /><meshStandardMaterial color="#171717" /></mesh>
-    <gridHelper args={[world.half * 2, 60, '#343434', '#262626']} position={[0, 0.01, 0]} />
-    <Boards world={world} projects={projects} workExperience={workExperience} /><Bike bike={bike} /><FollowCamera bike={bike} />
+    <gridHelper args={[world.half * 2, 60, '#242424', '#202020']} position={[0, 0.01, 0]} />
+    <Props props={props} /><Boards world={world} projects={projects} workExperience={workExperience} /><Bike bike={bike} /><FollowCamera bike={bike} />
   </>
 }
