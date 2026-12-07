@@ -6,7 +6,7 @@ import { BoxGeometry, CanvasTexture, ExtrudeGeometry, Shape, LinearMipmapLinearF
 const palettes = { vermillion: ['#ff4e20', '#b32a0d'], cobalt: ['#2054ff', '#0d28b3'], citron: ['#e0f034', '#9ba811'], lavender: ['#c7bcff', '#8372d6'] }
 function canvasTexture(title, project, label = false) {
   const canvas = document.createElement('canvas')
-  canvas.width = label ? 2048 : 1024; canvas.height = label ? 261 : 640
+  canvas.width = label ? 2048 : 1024; canvas.height = label ? 261 : 490
   const ctx = canvas.getContext('2d')
   const [a, b] = palettes[project?.palette] || palettes.cobalt
   const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height)
@@ -41,13 +41,15 @@ function Board({ zone, title, project, shared }) {
   useFrame(({ clock }) => { floating.current.position.y = Math.sin(clock.elapsedTime * 0.7 + zone.x) * 0.035 })
   const textures = useMemo(() => {
     const screen = project?.image ? new TextureLoader().load(project.image) : canvasTexture(title, project)
-    screen.colorSpace = SRGBColorSpace; screen.anisotropy = 8
+    screen.colorSpace = SRGBColorSpace; screen.anisotropy = 16
+    // Screenshots are 1.2:1 but the screen is 2.09:1: show the top of the page, undistorted, instead of stretching it.
+    if (project?.image) { screen.repeat.set(1, 1.2 / (4.7 / 2.25)); screen.offset.set(0, 1 - screen.repeat.y) }
     return [screen, canvasTexture(title, project, true)]
   }, [title, project])
-  const materials = useMemo(() => textures.map((map) => new MeshBasicMaterial({ map })), [textures])
+  const materials = useMemo(() => textures.map((map) => new MeshBasicMaterial({ map, toneMapped: false })), [textures])
   useEffect(() => () => textures.forEach((texture) => texture.dispose()), [textures])
   useEffect(() => () => materials.forEach((material) => material.dispose()), [materials])
-  return <group position={[zone.x, 0, zone.z]} rotation={[0, zone.heading, 0]} dispose={null}>
+  return <group position={[zone.x, 0, zone.z]} rotation={[0, zone.heading, 0]} scale={1.25} dispose={null}>
     {[-1.65, 1.65].map((x) => <mesh key={x} position={[x, 1.15, -0.1]} geometry={shared.post} material={shared.postMaterial} />)}
     <group ref={floating}>
     <mesh position={[0, 3.3, 0]} geometry={shared.frame} material={shared.frameMaterial} />

@@ -18,7 +18,7 @@ export default function Scene({ bike, input, touch, combinedInput, enabled, worl
   const props = useMemo(() => buildProps(world), [world])
   const ponds = useMemo(() => buildPonds(world), [world])
   const puddles = useMemo(() => buildPuddles(world), [world])
-  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z, heading }) => ({ x, z, hw: 2.5, hd: 0.5, rot: heading })), ...props.map((prop) => ({ x: prop.x, z: prop.z, r: { tree: 0.55, lamp: 0.25, cone: 0.35 }[prop.kind] }))], [world, props])
+  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z, heading }) => ({ x, z, hw: 3.1, hd: 0.6, rot: heading })), ...props.map((prop) => ({ x: prop.x, z: prop.z, r: { tree: 0.55, lamp: 0.25, cone: 0.35 }[prop.kind] }))], [world, props])
   const lastZone = useRef(null)
   useFrame((_, dt) => {
     combinedInput.current.throttle = enabled ? Math.max(-1, Math.min(1, input.current.throttle + touch.current.throttle)) : 0
