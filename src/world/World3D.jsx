@@ -1,3 +1,39 @@
-export default function World3D() {
-  return <div>3D</div>
+import { Canvas } from '@react-three/fiber'
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { projects } from '../projects.js'
+import { t, workExperience } from '../content.js'
+import { createBike } from './bike.js'
+import { buildWorld } from './layout.js'
+import { useKeyboardInput } from './input.js'
+import Scene from './Scene.jsx'
+import Hud from './Hud.jsx'
+import Panel from './Panel.jsx'
+import Joystick from './Joystick.jsx'
+import { initialInteraction, inputEnabled, interactionReducer } from './interaction.js'
+import './world.css'
+
+export default function World3D({ lang }) {
+  const bike = useRef(createBike())
+  const [interaction, dispatch] = useReducer(interactionReducer, initialInteraction)
+  const input = useKeyboardInput(inputEnabled(interaction))
+  const touch = useRef({ throttle: 0, steer: 0 })
+  const combinedInput = useRef({ throttle: 0, steer: 0 })
+  const [coarse] = useState(() => window.matchMedia('(pointer: coarse)').matches)
+  const world = useMemo(() => buildWorld({ projects, workExperience }), [])
+  const dict = t[lang]
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === 'Escape') { touch.current = { throttle: 0, steer: 0 }; dispatch({ type: 'close' }) }
+      else if ((event.key === 'Enter' || event.key === ' ') && event.target === document.body) { event.preventDefault(); dispatch({ type: 'activate' }) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+  const zone = world.zones.find((item) => item.id === interaction.panelId)
+  const jump = (target) => {
+    touch.current = { throttle: 0, steer: 0 }
+    bike.current = createBike(target.x, target.z - (target.kind === 'about' ? 0 : 4), 0)
+    dispatch({ type: 'jump', zoneId: target.id })
+  }
+  return <div className="world"><Canvas dpr={[1, window.innerWidth <= 768 ? 1.5 : 2]} camera={{ position: [0, 7, -12], fov: 50 }} aria-label={dict.worldCanvasLabel}><Scene bike={bike} input={input} touch={touch} combinedInput={combinedInput} enabled={inputEnabled(interaction)} world={world} onZone={(value) => dispatch({ type: 'focus', zoneId: value?.id || null })} /></Canvas><Hud dict={dict} focusId={interaction.focusId} world={world} projects={projects} workExperience={workExperience} lang={lang} onJump={jump} coarse={coarse} onActivate={() => dispatch({ type: 'activate' })} />{coarse && !zone && <Joystick label={dict.worldJoystick} onChange={(value) => { touch.current = value }} />}{zone && <Panel zone={zone} lang={lang} dict={dict} projects={projects} workExperience={workExperience} onClose={() => { touch.current = { throttle: 0, steer: 0 }; dispatch({ type: 'close' }) }} />}</div>
 }

@@ -60,6 +60,8 @@ npm run dev
 
 Buka `http://localhost:5173`.
 
+Mode 3D dapat dipilih lewat tombol 2D/3D pada perangkat yang mendukung WebGL2 dan tidak meminta reduced motion. Gunakan panah atau WASD untuk berkendara, joystick pada layar sentuh, serta menu zona untuk membuka detail. Jalankan `npm test`, `npm run lint`, `npm run build`, dan `npm run check:bundle` untuk memeriksa perubahan dan ukuran bundel.
+
 <details>
 <summary><strong>Perintah tersedia</strong></summary>
 
