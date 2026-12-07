@@ -40,7 +40,7 @@ export default function World3D({ lang }) {
   const zone = world.zones.find((item) => item.id === interaction.panelId)
   const jump = (target) => {
     touch.current = { throttle: 0, steer: 0 }
-    bike.current = createBike(target.x, target.z - (target.kind === 'about' ? 0 : 4), 0)
+    bike.current = target.kind === 'about' ? createBike(0, 0, 0) : createBike(target.x + Math.sin(target.heading) * 4.5, target.z + Math.cos(target.heading) * 4.5, target.heading + Math.PI)
     dispatch({ type: 'jump', zoneId: target.id })
   }
   return <div className="world" ref={container} tabIndex={-1}><Canvas frameloop={visible ? 'always' : 'never'} dpr={[1, window.innerWidth <= 768 ? 1.5 : 2]} camera={{ position: [0, 7, -12], fov: 50 }} aria-label={dict.worldCanvasLabel}><Scene bike={bike} input={input} touch={touch} combinedInput={combinedInput} enabled={inputEnabled(interaction)} world={world} onZone={(value) => dispatch({ type: 'focus', zoneId: value?.id || null })} /></Canvas><Hud dict={dict} focusId={interaction.focusId} world={world} projects={projects} workExperience={workExperience} lang={lang} onJump={jump} coarse={coarse} onActivate={() => dispatch({ type: 'activate' })} focusWorld={() => container.current?.focus()} />{coarse && !zone && <Joystick label={dict.worldJoystick} onChange={(value) => { touch.current = value }} />}{zone && <Panel zone={zone} lang={lang} dict={dict} projects={projects} workExperience={workExperience} onClose={() => { touch.current = { throttle: 0, steer: 0 }; dispatch({ type: 'close' }) }} />}</div>

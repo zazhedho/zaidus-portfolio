@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unknown-property */
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { BackSide, CanvasTexture, Color, DoubleSide, Object3D, RepeatWrapping, SRGBColorSpace } from 'three'
+import { BackSide, BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, Object3D, RepeatWrapping, SRGBColorSpace } from 'three'
 import { buildRoads, ROAD_WIDTH } from './roads.js'
 
 const BALLOONS = ['#ff5a36', '#ffd23f', '#3ec6e0', '#b79cff', '#7be495']
@@ -25,12 +25,28 @@ function skyTexture() {
   const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace
   return texture
 }
+function Ribbon({ points, closed, width, color, y }) {
+  const geometry = useMemo(() => {
+    const n = points.length, position = [], index = []
+    points.forEach((p, i) => {
+      const a = points[closed ? (i + n - 1) % n : Math.max(0, i - 1)], b = points[closed ? (i + 1) % n : Math.min(n - 1, i + 1)]
+      const tx = b.x - a.x, tz = b.z - a.z, len = Math.hypot(tx, tz) || 1
+      const nx = -tz / len * width / 2, nz = tx / len * width / 2
+      position.push(p.x + nx, y, p.z + nz, p.x - nx, y, p.z - nz)
+    })
+    const last = closed ? n : n - 1
+    for (let i = 0; i < last; i++) { const a = i * 2, b = ((i + 1) % n) * 2; index.push(a, a + 1, b, a + 1, b + 1, b) }
+    const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(position, 3)); g.setIndex(index); g.computeVertexNormals()
+    return g
+  }, [points, closed, width, y])
+  useEffect(() => () => geometry.dispose(), [geometry])
+  return <mesh geometry={geometry}><meshStandardMaterial color={color} roughness={1} side={DoubleSide} /></mesh>
+}
 function Road({ road }) {
-  const dx = road.x2 - road.x1, dz = road.z2 - road.z1, length = Math.hypot(dx, dz)
-  return <group position={[(road.x1 + road.x2) / 2, 0.03, (road.z1 + road.z2) / 2]} rotation={[0, Math.atan2(dx, dz), 0]}>
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[ROAD_WIDTH + 0.6, length + 0.6]} /><meshStandardMaterial color="#b98f5c" roughness={1} /></mesh>
-    <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[ROAD_WIDTH, length]} /><meshStandardMaterial color="#e6cf9f" roughness={1} /></mesh>
-  </group>
+  return <>
+    <Ribbon points={road.points} closed={road.closed} width={ROAD_WIDTH + 0.7} color="#b98f5c" y={0.03} />
+    <Ribbon points={road.points} closed={road.closed} width={ROAD_WIDTH} color="#e6cf9f" y={0.04} />
+  </>
 }
 function Clouds({ half }) {
   const mesh = useRef(), group = useRef()

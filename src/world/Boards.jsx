@@ -47,11 +47,13 @@ function Board({ zone, title, project, shared }) {
   const materials = useMemo(() => textures.map((map) => new MeshBasicMaterial({ map })), [textures])
   useEffect(() => () => textures.forEach((texture) => texture.dispose()), [textures])
   useEffect(() => () => materials.forEach((material) => material.dispose()), [materials])
-  return <group position={[zone.x, 0, zone.z]} rotation={[0, Math.atan2(-zone.x, -zone.z), 0]} dispose={null}>
+  return <group position={[zone.x, 0, zone.z]} rotation={[0, zone.heading, 0]} dispose={null}>
     {[-1.65, 1.65].map((x) => <mesh key={x} position={[x, 1.15, -0.1]} geometry={shared.post} material={shared.postMaterial} />)}
     <group ref={floating}>
     <mesh position={[0, 3.3, 0]} geometry={shared.frame} material={shared.frameMaterial} />
     <mesh position={[0, 3.63, 0.29]} geometry={shared.screen} material={materials[0]} />
+    <mesh position={[0, 3.63, -0.09]} rotation={[0, Math.PI, 0]} geometry={shared.screen} material={materials[0]} />
+    <mesh position={[0, 2.08, -0.09]} rotation={[0, Math.PI, 0]} geometry={shared.label} material={materials[1]} />
     <mesh position={[0, 2.08, 0.23]} geometry={shared.labelPlate} material={shared.postMaterial} />
     <mesh position={[0, 2.08, 0.35]} geometry={shared.label} material={materials[1]} />
     {zone.kind === 'contact' && <group position={[2.9, -1.4, 0]}><mesh position={[0, 0.6, 0]}><cylinderGeometry args={[0.08, 0.1, 1.2, 8]} /><meshStandardMaterial color="#8a9294" metalness={0.6} /></mesh><mesh position={[0, 1.25, 0]} scale={[0.35, 0.28, 0.5]}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#f04b23" /></mesh></group>}
