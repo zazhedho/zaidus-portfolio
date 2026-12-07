@@ -13,7 +13,7 @@ import { useMemo, useRef } from 'react'
 
 export default function Scene({ bike, input, touch, combinedInput, enabled, world, onZone }) {
   const props = useMemo(() => buildProps(world), [world])
-  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z }) => ({ x, z, r: 2.5 })), ...props], [world, props])
+  const colliders = useMemo(() => [...world.zones.filter((zone) => zone.kind !== 'about').map(({ x, z }) => ({ x, z, hw: 2.5, hd: 0.5, rot: Math.atan2(-x, -z) })), ...props], [world, props])
   const lastZone = useRef(null)
   useFrame((_, dt) => {
     combinedInput.current.throttle = enabled ? Math.max(-1, Math.min(1, input.current.throttle + touch.current.throttle)) : 0

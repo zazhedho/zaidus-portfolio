@@ -27,3 +27,15 @@ test('nearestZone chooses closest containing zone', () => {
   assert.equal(nearestZone(createBike(2, 0), zones).id, 'b')
   assert.equal(nearestZone(createBike(), []), null)
 })
+
+test('box collider hugs a board: free 1.5 in front, solid at the face, solid at the sides', () => {
+  const board = { x: 0, z: 10, hw: 2.5, hd: 0.2, rot: Math.PI } // faces origin (-z)
+  const free = { ...createBike(0, 10 - 0.2 - BIKE_RADIUS - 1.5), speed: 5 }
+  assert.deepEqual(resolveColliders(free, [board]), free)
+  const hit = resolveColliders({ ...createBike(0, 10 - 0.1), speed: 5 }, [board])
+  assert.ok(hit.z <= 10 - 0.2 - BIKE_RADIUS + 1e-9)
+  const side = resolveColliders({ ...createBike(2.4, 10), speed: 5 }, [board])
+  assert.ok(Math.abs(side.x - 2.4) > 0 || Math.abs(side.z - 10) > 0.2)
+  const open = { ...createBike(3.5, 10), speed: 5 }
+  assert.deepEqual(resolveColliders(open, [board]), open)
+})
