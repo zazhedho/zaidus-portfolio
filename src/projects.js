@@ -69,7 +69,7 @@ export const projects = [
       en: 'A workspace to organize travel plans without messy spreadsheets.'
     },
     productionUrl: 'https://zego.imyourz.com/',
-    image: '/shots/yourz-itinerary.webp',
+    image: '/shots/yourz-itinerary-2.webp',
     repositoryUrl: 'https://github.com/zazhedho/yourz-itinerary',
     palette: 'cobalt',
     mark: 'YI',
