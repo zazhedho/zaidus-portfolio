@@ -68,7 +68,7 @@ export const projects = [
       id: 'Ruang kerja untuk menyusun rencana perjalanan tanpa spreadsheet yang berantakan.',
       en: 'A workspace to organize travel plans without messy spreadsheets.'
     },
-    productionUrl: 'https://yourz-itinerary.vercel.app/',
+    productionUrl: 'https://zego.imyourz.com/',
     image: '/shots/yourz-itinerary.webp',
     repositoryUrl: 'https://github.com/zazhedho/yourz-itinerary',
     palette: 'cobalt',

@@ -33,7 +33,7 @@ Landing page editorial milik **Zaidus Zhuhur** untuk mengarsipkan produk digital
 | 02 | **Family Assistant** | — | [GitHub ↗](https://github.com/zazhedho/family-assistant) |
 | 03 | **Yourz Gift** | [Live ↗](https://gift.imyourz.com/) | [GitHub ↗](https://github.com/zazhedho/yourz-gift) |
 | 04 | **Format Forge** | [Live ↗](https://jsonformatter.imyourz.com) | [GitHub ↗](https://github.com/zazhedho/format-forge) |
-| 05 | **Yourz Itinerary** | [Live ↗](https://yourz-itinerary.vercel.app/) | [GitHub ↗](https://github.com/zazhedho/yourz-itinerary) |
+| 05 | **Yourz Itinerary** | [Live ↗](https://zego.imyourz.com/) | [GitHub ↗](https://github.com/zazhedho/yourz-itinerary) |
 | 06 | **Location Service** | [Live ↗](https://indonesia.imyourz.com/) | [GitHub ↗](https://github.com/zazhedho/location-service) |
 | 07 | **Songket Dashboard** | [Live ↗](https://songketdashboard.com/) | [GitHub ↗](https://github.com/zazhedho/service-songket) |
 | 08 | **Anniversary Site** | [Live ↗](https://zaiduszh.tech/) | [GitHub ↗](https://github.com/zazhedho/anniversary-site) |
