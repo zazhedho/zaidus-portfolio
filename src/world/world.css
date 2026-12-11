@@ -40,7 +40,7 @@
   .world-panel.has-shot .world-panel-scroll { grid-template-columns: 1fr; }
   .world-panel-links a { flex: 1 1 8rem; }
 }
-.world-joystick { position: absolute; bottom: max(1.25rem, env(safe-area-inset-bottom)); left: max(1.25rem, env(safe-area-inset-left)); width: 120px; height: 120px; border: 2px solid #fff9; border-radius: 50%; background: #2229; touch-action: none; display: grid; place-items: center; }
+.world-joystick { position: absolute; bottom: max(1.25rem, env(safe-area-inset-bottom)); right: max(1.25rem, env(safe-area-inset-right)); width: 120px; height: 120px; border: 2px solid #fff9; border-radius: 50%; background: #2229; touch-action: none; display: grid; place-items: center; }
 .world-joystick span { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); pointer-events: none; }
 @media (pointer: coarse) { .world-key-hint { display: none; } .world-hud .world-touch-hint { display: block; } .world-zones { max-height: min(38vh, calc(100dvh - 300px)); } }
 @media (max-width: 760px) { .world { top: 72px; } }
