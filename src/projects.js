@@ -111,7 +111,7 @@ export const projects = [
       en: 'A personal digital experience celebrating an anniversary through storytelling and interaction.'
     },
     productionUrl: 'https://zaiduszh.tech/',
-    image: '/shots/anniversary.webp',
+    image: '/shots/anniversary-2.webp',
     repositoryUrl: 'https://github.com/zazhedho/anniversary-site',
     palette: 'vermillion',
     mark: 'ANV',
